@@ -85,7 +85,7 @@ const baseAt = (mx, my) => { const lat = 90 - Math.atan(Math.sinh(Math.PI * (1 -
 
 const ROAD = { motorway: 17, trunk: 15, primary: 13, secondary: 11, tertiary: 9.5, minor: 7.5, busway: 7, raceway: 13, service: 4.6, track: 3, path: 2.4 };
 const ORDER = ['path', 'track', 'service', 'minor', 'busway', 'raceway', 'tertiary', 'secondary', 'primary', 'trunk', 'motorway'];
-const COVER = { grass: '#8fa860', wood: '#5f7f45', forest: '#5f7f45', sand: '#e0cd9c', ice: '#f2f6f8', wetland: '#7f9a68', farmland: '#a9ad68', rock: '#a59c8c' };
+const COVER = { grass: '#82985c', wood: '#5f7f45', forest: '#5f7f45', sand: '#e0cd9c', ice: '#f2f6f8', wetland: '#7f9a68', farmland: '#a9ad68', rock: '#a59c8c' };
 const USE = { residential: ['#cbbfa9', .55], suburb: ['#cbbfa9', .5], neighbourhood: ['#cbbfa9', .5], commercial: ['#cfc4b2', .7], retail: ['#d3c6b2', .7], industrial: ['#bdb7ad', .7], railway: ['#a49b8f', .8], cemetery: ['#93a870', .9], school: ['#cdbf9f', .7], university: ['#cdbf9f', .6], college: ['#cdbf9f', .7], hospital: ['#d6cbbd', .7], pitch: ['#74a457', 1], stadium: ['#c4bcae', .9], playground: ['#d8b98a', .9], track: ['#c4714d', 1], military: ['#b5ae93', .5], zoo: ['#8fa860', .7], theme_park: ['#a9b57c', .7], garages: ['#b8b0a4', .8], quarry: ['#bdaf95', 1] };
 function trace(g, f, s, ox, oy) { for (const r of f.r) { g.moveTo(r[0] * s + ox, r[1] * s + oy); for (let i = 2; i < r.length; i += 2)g.lineTo(r[i] * s + ox, r[i + 1] * s + oy) } }
 
@@ -101,7 +101,7 @@ async function paint(z, x, y, res, W) {
   g.lineJoin = g.lineCap = 'round';
   for (const f of t.landuse || []) if (f.type === 3 && USE[f.p.class]) fill(f, ...USE[f.p.class]);
   for (const f of t.landcover || []) if (f.type === 3 && COVER[f.p.class]) fill(f, COVER[f.p.class], z < 9 ? .4 : .8);
-  if (z > 10) for (const f of t.park || []) if (f.type === 3) fill(f, '#8fa860', .3);
+  if (z > 10) for (const f of t.park || []) if (f.type === 3) fill(f, '#82985c', .3);
   for (const f of t.water || []) if (f.type === 3 && f.p.brunnel !== 'tunnel') { fill(f, '#1d5f96'); if (z > 14) { line(f, 2.4 * M, 'rgba(214,200,165,.55)'); fill(f, '#1d5f96') } }
   if (z > 8) for (const f of t.waterway || []) if (f.p.brunnel !== 'tunnel') line(f, Math.max(z > 11 ? .8 : .5, (f.p.class === 'river' ? 14 : f.p.class === 'canal' ? 8 : 2.5) * M), '#1d5f96');
   for (const f of t.aeroway || []) f.type === 3 ? fill(f, '#a8a59f', .9) : line(f, Math.max(1, (f.p.class === 'runway' ? 46 : 18) * M), '#6d6d6f');
@@ -158,7 +158,7 @@ async function city(x, y, W, st, holes) {
         const face = (pts, tp, c) => { const [a, b, d] = pts, ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], wx = d[0] - a[0], wy = d[1] - a[1], wz = d[2] - a[2]; let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx, l = Math.hypot(nx, ny, nz) || 1, fl = ny < 0 || (Math.abs(ny / l) < .05 && (nx * (a[0] - cx) + nz * (a[2] - cz)) < 0) ? -1 : 1; nx *= fl / l; ny *= fl / l; nz *= fl / l; const dl = Math.hypot(ux, uz) || 1, ids = pts.map(p => M.add(p[0], p[1], p[2], nx, ny, nz, ((p[0] - a[0]) * ux + (p[2] - a[2]) * uz) / dl, (p[1] - yE) * 1.8, 1, 1, c, tp, seed)); for (let i = 1; i < ids.length - 1; i++)fl > 0 ? M.i.push(ids[0], ids[i], ids[i + 1]) : M.i.push(ids[0], ids[i + 1], ids[i]) }, V = (p, yy) => [p[0], yy, p[1]];
         face([V(v[0], yE), V(v[1], yE), V(g1, yR), V(g0, yR)], 1, rc); face([V(v[2], yE), V(v[3], yE), V(g0, yR), V(g1, yR)], 1, rc); face([V(v[1], yE), V(v[2], yE), V(g1, yR)], inset ? 1 : 3, inset ? rc : col); face([V(v[3], yE), V(v[0], yE), V(g0, yR)], inset ? 1 : 3, inset ? rc : col)
       } else {
-        const fl = r.slice(), hi = []; for (const q of hs) { hi.push(fl.length / 2); for (const v of q) fl.push(v) } const b = M.v, fc = col.map(v => v * .5 + 84 * st.warm); for (let i = 0; i < fl.length; i += 2)M.add(fl[i], y1, fl[i + 1], 0, 1, 0, fl[i], fl[i + 1], 1, 1, fc, 2, seed);
+        const fl = r.slice(), hi = []; for (const q of hs) { hi.push(fl.length / 2); for (const v of q) fl.push(v) } const b = M.v, fc = col.map(v => v * .28 + 118 * st.warm); for (let i = 0; i < fl.length; i += 2)M.add(fl[i], y1, fl[i + 1], 0, 1, 0, fl[i], fl[i + 1], 1, 1, fc, 2, seed);
         const tr = (earcut.default || earcut)(fl, hi.length ? hi : null); for (let i = 0; i < tr.length; i += 3) { const a = tr[i], c = tr[i + 1], d = tr[i + 2], cr = (fl[c * 2] - fl[a * 2]) * (fl[d * 2 + 1] - fl[a * 2 + 1]) - (fl[c * 2 + 1] - fl[a * 2 + 1]) * (fl[d * 2] - fl[a * 2]); cr > 0 ? M.i.push(b + a, b + d, b + c) : M.i.push(b + a, b + c, b + d) }
         if (Math.abs(A) > 45 && !min && !hs.length) { // roof clutter
           const w = Math.sqrt(Math.abs(A)), an = Math.atan2(r[3] - r[1], r[2] - r[0]); for (let i = 0; i < m && Math.abs(A) < 3000; i++) { const j = (i + 1) % m, l = Math.hypot(r[j * 2] - r[i * 2], r[j * 2 + 1] - r[i * 2 + 1]); if (l > 1.5) M.box((r[i * 2] + r[j * 2]) / 2, y1 - .1, (r[i * 2 + 1] + r[j * 2 + 1]) / 2, l, .75, .22, Math.atan2(r[j * 2 + 1] - r[i * 2 + 1], r[j * 2] - r[i * 2]), col, seed) }

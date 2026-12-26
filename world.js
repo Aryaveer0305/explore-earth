@@ -79,7 +79,7 @@ const inj = (m, v, vb, f, fc, fe, key) => { m.onBeforeCompile = s => { Object.as
 const groundMat = map => inj(new T.MeshLambertMaterial({ map }), '', '', 'float wt;vec3 wn;', `vec2 q=vW.xz+uCO;float ds=distance(vW,uCam);vec3 g=diffuseColor.rgb;wt=smoothstep(.12,.24,g.b-g.r);
  float gr=smoothstep(.02,.12,g.g-g.b)*smoothstep(-.03,.05,g.g-g.r*.93),fd=exp(-ds/260.),sat=max(g.r,max(g.g,g.b))-min(g.r,min(g.g,g.b)),rd=(1.-smoothstep(.015,.05,sat))*(1.-smoothstep(.13,.24,g.r));
  vec4 n1=texture2D(uN,q/37.),n2=texture2D(uN,q/5.3),n3=texture2D(uN,q/1.1),n0=texture2D(uN,q/410.);
- g*=.8+.4*n0.r;g=mix(g,g*mix(vec3(.72,.86,.55),vec3(1.24,1.12,.85),n1.r),gr*.9);g*=mix(1.,.62+.76*mix(n2.r,n3.r,.5),fd*mix(.55,1.,gr));
+ g*=.8+.4*n0.r;g=mix(g,g*mix(vec3(.72,.82,.6),vec3(1.12,1.02,.86),n1.r),gr*.9);g*=mix(1.,.62+.76*mix(n2.r,n3.r,.5),fd*mix(.55,1.,gr));
  float pv=(1.-gr)*(1.-rd)*step(.25,g.r)*(1.-smoothstep(.1,.15,sat/max(g.r,.01)))*exp(-ds/70.),op=(1.-gr)*(1.-rd)*(1.-wt)*smoothstep(.12,.2,sat/max(g.r,.01));g=mix(g,g*vec3(.62,.72,.42),op*smoothstep(.42,.72,n1.g*.6+n0.g*.45)*.75);if(pv>.02&&wt<.1){vec2 t=q/vec2(1.2,.8);t.x+=.5*mod(floor(t.y),2.);vec2 f=abs(fract(t)-.5);float l=smoothstep(.46,.49,max(f.x,f.y));g*=1.-l*.16*pv;g*=1.+(fract(sin(dot(floor(t),vec2(12.9,78.2)))*43758.5)-.5)*.14*pv;}
  g*=1.-rd*.12*smoothstep(.55,.75,n1.g)*fd;
  wn=vec3(0.,1.,0.);if(wt>.01){vec2 a=texture2D(uN,q/29.+uT*vec2(.012,.009)).rg-.5,b=texture2D(uN,q/9.-uT*vec2(.021,-.014)).gr-.5,c=texture2D(uN,q/170.+uT*.002).rg-.5;wn=normalize(vec3((a.x*.8+b.x)*.34*exp(-ds/900.)+c.x*.09,1.,(a.y*.8+b.y)*.34*exp(-ds/900.)+c.y*.09));g=mix(g,vec3(.012,.075,.105)*(.8+.5*n0.r),wt);}
@@ -121,6 +121,7 @@ const lampG = (() => { const b = new Geo(); b.cyl(0, 0, 0, .06, .1, 5.6, 0x2c2f3
 function styleFor(lat, lon) {
   const B = (a, b, c, d) => lat > a && lat < b && lon > c && lon < d, S = (walls, roofs, pitched, h, green, tanks, warm = 1) => ({ walls: walls.split(' ').map(x => '#' + x), roofs: roofs.split(' ').map(x => '#' + x), pitched, h, green, tanks, warm, lite: Q.lite });
   if (B(5, 37, 61, 93)) return S('e8dcc4 e3c9a0 d9a78a e6d3b8 c9d3cf f0e6d2 d8b27c c98f78 dfd8cc b9c7c2 ead0b8', 'b5694a a65a3e', .06, [6.5, 13], .85, 1);
+  if (B(43.8, 51.2, -5, 8.2)) return S('e6dac0 ddd0b4 efe6d0 d8c8a6 e9dfc9 cfc2a8 e2d2b2', '6b7076 5c6269 7a7f84 8c5240', .72, [11, 9], 1, 0, .98);
   if (B(35, 47, -10, 28) || B(36, 42, 26, 45)) return S('ecd9b4 e6c48f d99f6c f3e8d3 e8b98d d8855f efe2c8 e9cfa5 c97a58', 'b8593a c56c45 a84f35 cf7d53', .8, [7, 10], .9, 0);
   if (B(47, 72, -11, 40)) return S('d8c3a5 a5583f b46a4b e4dac8 cfc6b8 93513d ddd0b6 c8b79c e9e2d5', '5a5552 7a4a3c 4a4a50 8c5240', .85, [7, 8], 1, 0, .95);
   if (B(12, 40, 25, 61) || B(18, 37, -17, 35)) return S('dfc79c d8b98a e6d5b3 cfae7d ecdfc4 d2a679', 'b98a5c c49a6c', .04, [7, 12], .3, 1);
